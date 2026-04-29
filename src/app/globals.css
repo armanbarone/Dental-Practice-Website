@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap');
+
+:root {
+  --primary:        #0F766E;
+  --primary-light:  #14B8A6;
+  --primary-dark:   #0a5954;
+  --accent:         #14B8A6;
+  --accent-light:   #2dd4bf;
+  --mint:           #DFF7F4;
+  --mint-dark:      #b2ede7;
+  --white:          #ffffff;
+  --off-white:      #f8fbfb;
+  --light-gray:     #e8f0ef;
+  --mid-gray:       #9aa3b0;
+  --near-black:     #0b1612;
+  --text:           #1a2e2c;
+  --text-muted:     #5a7370;
+  --font-display:   'Playfair Display', Georgia, serif;
+  --font-body:      'DM Sans', system-ui, sans-serif;
+  --radius-sm:      6px;
+  --radius-md:      12px;
+  --radius-lg:      24px;
+  --radius-xl:      40px;
+  --shadow-sm:      0 2px 8px rgba(15,118,110,0.06);
+  --shadow-md:      0 8px 32px rgba(15,118,110,0.10);
+  --shadow-lg:      0 20px 60px rgba(15,118,110,0.15);
+  --transition:     0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --nav-height:     80px;
+  --mobile-bar-height: 68px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+
+body { font-family: var(--font-body); color: var(--text); background: var(--white); line-height: 1.6; overflow-x: hidden; }
+
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.15; letter-spacing: -0.02em; }
+h1 { font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 600; }
+h2 { font-size: clamp(1.7rem, 3.5vw, 2.8rem); font-weight: 600; }
+h3 { font-size: clamp(1.1rem, 2vw, 1.5rem); font-weight: 500; }
+h4 { font-size: 1.05rem; font-weight: 500; }
+p { line-height: 1.75; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+.container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+.section { padding: 100px 0; }
+.section--alt { background: var(--off-white); }
+.section--mint { background: var(--mint); }
+.section--dark { background: var(--near-black); }
+
+.badge { display: inline-flex; align-items: center; gap: 8px; font-size: 0.76rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--primary); background: var(--mint); padding: 6px 14px; border-radius: 999px; margin-bottom: 16px; }
+.badge::before { content: ''; display: block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 28px; border-radius: var(--radius-md); font-family: var(--font-body); font-size: 0.93rem; font-weight: 600; cursor: pointer; border: 2px solid transparent; transition: var(--transition); white-space: nowrap; text-decoration: none; }
+.btn--primary { background: var(--primary); color: var(--white); border-color: var(--primary); }
+.btn--primary:hover { background: var(--primary-dark); border-color: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(15,118,110,0.30); }
+.btn--accent { background: var(--accent); color: var(--white); border-color: var(--accent); }
+.btn--accent:hover { background: var(--accent-light); border-color: var(--accent-light); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(20,184,166,0.35); }
+.btn--outline { background: transparent; color: var(--primary); border-color: var(--primary); }
+.btn--outline:hover { background: var(--primary); color: var(--white); transform: translateY(-2px); }
+.btn--outline-white { background: transparent; color: var(--white); border-color: rgba(255,255,255,0.55); }
+.btn--outline-white:hover { background: rgba(255,255,255,0.12); border-color: var(--white); }
+
+.section-header { text-align: center; max-width: 640px; margin: 0 auto 60px; }
+.section-header p { color: var(--text-muted); font-size: 1.02rem; margin-top: 14px; }
+.divider { width: 48px; height: 3px; background: linear-gradient(90deg, var(--accent), var(--primary)); border-radius: 2px; margin: 16px auto 0; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(20,184,166,0.4); } 70% { box-shadow: 0 0 0 14px rgba(20,184,166,0); } 100% { box-shadow: 0 0 0 0 rgba(20,184,166,0); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+@media (max-width: 768px) { .section { padding: 64px 0; } body { padding-bottom: var(--mobile-bar-height); } }
+
+/* ─── SECTION GRADIENT TRANSITIONS ───────────────────── */
+/*
+  Instead of hard color cuts between sections, each section uses
+  a gradient that fades into the next section's color.
+  The page reads: dark → teal-dark → mint → white → off-white → mint → teal → dark
+*/
+.section--gradient-to-white {
+  background: linear-gradient(180deg, var(--mint) 0%, white 100%);
+}
+.section--gradient-to-mint {
+  background: linear-gradient(180deg, white 0%, var(--mint) 100%);
+}
+.section--gradient-to-dark {
+  background: linear-gradient(180deg, var(--off-white) 0%, var(--near-black) 100%);
+}
